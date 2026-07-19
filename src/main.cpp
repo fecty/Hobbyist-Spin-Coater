@@ -1,34 +1,168 @@
 #include <Arduino.h>
+#include <LiquidCrystal_I2C.h>
 #include <Encoder.h>
-#include "definitions.h"
+#include <Servo.h>
+
+// User defined headers
+#include "globals.h"
 #include "utility.h"
-#include "methods.h"
+#include "tasks.h"
+#include "mainmenu.h"
+#include "start.h"
+#include "profile.h"
+#include "calibrate.h"
+#include "manual.h"
 
+Encoder rotary(ROTARY_CLK_PIN,
+               ROTARY_DT_PIN);
+LiquidCrystal_I2C display(DISPLAY_ADDR,
+                          DISPLAY_COLS,
+                          DISPLAY_ROWS);
+Servo esc;
 
+State currentState = MainMenu;
+State lastState = MainMenu;
+// ---------------------------------------------------- //
+int16_t currentRotaryPos = 0;
+int16_t lastRotaryPos = -999;
 
-Encoder rotary(ROTARY_CLK_PIN, ROTARY_DT_PIN);
+bool currentRotarySwitchState = false;
+bool lastRotarySwitchState = false;
 
-long oldPos = -999;
-long pos = 0;
-
+uint8_t currentIndex = 0;
+uint8_t lastIndex = 0;
 
 void setup()
 {
-  Serial.begin(BAUD_RATE); // Start Serial
-  print_pins();            // Print Defined Pins to Serial
-  assign_pin_roles();      // Assign Pin Roles
-}
+    Serial.begin(BAUD_RATE);
+
+    // Assign Pin Roles
+    assign_pin_roles();
+    // Display setup
+    display.init();
+    display.backlight();
+    // ESC setup
+    esc.attach(PWM_PIN, MIN_SIGNAL, MAX_SIGNAL);
+    esc.writeMicroseconds(MIN_SIGNAL);
+
+    print_serial_info();
+    print_center_text_display(&display, "Spin Coater", 0);
+    print_center_text_display(&display, "@fecty/github", 1);
+    delay(100);
+    display.clear();
+};
 
 void loop()
 {
-  pos = rotary.read() / 2 * -1;
+    uint32_t now = millis();
 
-  if (pos != oldPos)
-  {
-    oldPos = pos;
-  }
-  Serial.print("Rotary Value: ");
-  Serial.println(pos);
+    for (int i = 0; i < generalTasksLength; i++)
+    {
+        if (now - generalTasks[i].last_ms >= generalTasks[i].interval_ms)
+        {
+            generalTasks[i].run();
+            generalTasks[i].last_ms = now;
+        }
+    }
 
-  handle_rotary_switch(&rotary);
-}
+    switch (currentState)
+    {
+
+    case MainMenu:
+        if (PRINT_STATE)
+            Serial.println("Main Menu");
+        for (int i = 0; i < mainmenuTasksLength; i++)
+        {
+            if (now - mainmenuTasks[i].last_ms >= mainmenuTasks[i].interval_ms)
+            {
+                mainmenuTasks[i].run();
+                mainmenuTasks[i].last_ms = now;
+            }
+        }
+
+        break;
+
+    case Start:
+
+        if (PRINT_STATE)
+            Serial.println("Start");
+        for (int i = 0; i < startTasksLength; i++)
+        {
+            if (now - startTasks[i].last_ms >= startTasks[i].interval_ms)
+            {
+                startTasks[i].run();
+                startTasks[i].last_ms = now;
+            }
+        }
+
+        break;
+
+    case Profile:
+        if (PRINT_STATE)
+            Serial.println("Profile Mode");
+        for (int i = 0; i < profileTasksLength; i++)
+        {
+            if (now - profileTasks[i].last_ms >= profileTasks[i].interval_ms)
+            {
+                profileTasks[i].run();
+                profileTasks[i].last_ms = now;
+            }
+        }
+
+        break;
+
+    case Calibrate:
+        if (PRINT_STATE)
+            Serial.println("Calibration Mode");
+        for (int i = 0; i < calibrateTasksLength; i++)
+        {
+            if (now - calibrateTasks[i].last_ms >= calibrateTasks[i].interval_ms)
+            {
+                calibrateTasks[i].run();
+                calibrateTasks[i].last_ms = now;
+            }
+        }
+
+        break;
+
+    case Manual:
+        if (PRINT_STATE)
+            Serial.println("Manual Mode");
+        for (int i = 0; i < manualTasksLength; i++)
+        {
+            if (now - manualTasks[i].last_ms >= manualTasks[i].interval_ms)
+            {
+                manualTasks[i].run();
+                manualTasks[i].last_ms = now;
+            }
+        }
+
+        break;
+
+    default:
+        Serial.println("Unknown State");
+        print_center_text_display(&display, "Unknown State, 0");
+    }
+
+    char buf[100];
+    if (currentState != lastState)
+    {
+        sprintf(buf, "Current State: %s", stateToString(currentState));
+        Serial.println(buf);
+        lastState = currentState;
+    }
+
+    if (currentRotaryPos != lastRotaryPos)
+    {
+        lastRotaryPos = currentRotaryPos;
+        sprintf(buf, "Rotary position: %d", currentRotaryPos);
+        Serial.println(buf);
+    }
+
+    if (currentRotarySwitchState != lastRotarySwitchState)
+    {
+        lastRotarySwitchState = currentRotarySwitchState;
+        sprintf(buf, "Switch State: %d", currentRotarySwitchState);
+        Serial.println(buf);
+    }
+};
