@@ -35,13 +35,19 @@ uint8_t lastIndex = 0;
 
 uint8_t rampRate = 10;
 uint16_t spreadingSignal = MIN_SIGNAL + 50;
-uint16_t coatingSignal = MIN_SIGNAL + 500;
+uint16_t coatingSignal = MIN_SIGNAL + 200;
 uint16_t coatingTimeSec = 5;
 
 bool rampRateTaken = false;
 bool spreadingSignalTaken = false;
 bool coatingSignalTaken = false;
 bool coatingTimeSecTaken = false;
+
+bool beginSpreading = false;
+bool beginCoating = false;
+
+bool spreadingComplete = false;
+bool coatingComplete = false;
 
 void setup()
 {
