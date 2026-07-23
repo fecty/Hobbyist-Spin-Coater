@@ -10,6 +10,7 @@ extern int16_t currentRotaryPos; // declare external variable
 extern uint8_t currentIndex;
 
 extern bool currentRotarySwitchState;
+extern uint32_t lastRotarySwitchTime;
 
 void update_rotary_position(void)
 {
@@ -24,11 +25,12 @@ void get_rotary_sw_high(void) // Must be manually changed to false
     bool val = digitalRead(ROTARY_SW_PIN);
     if (!val)
         currentRotarySwitchState = true;
+    lastRotarySwitchTime = millis();
 }
 
 task generalTasks[] = {
     {update_rotary_position, 10, 0},
-    {get_rotary_sw_high, 10, 0},
+    {get_rotary_sw_high, 50, 0},
 
 };
 uint8_t generalTasksLength = sizeof(generalTasks) / sizeof(generalTasks[0]);

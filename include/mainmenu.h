@@ -23,9 +23,9 @@ void taskGoToSelectedState(void)
 {
     if (currentRotarySwitchState)
     {
+        rotary.write(0);
         currentRotarySwitchState = false;
         currentState = (State)currentIndex;
-        rotary.write(0);
     }
 };
 

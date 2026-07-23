@@ -28,9 +28,20 @@ int16_t lastRotaryPos = -999;
 
 bool currentRotarySwitchState = false;
 bool lastRotarySwitchState = false;
+uint32_t lastRotarySwitchTime = 0;
 
 uint8_t currentIndex = 0;
 uint8_t lastIndex = 0;
+
+uint8_t rampRate = 10;
+uint16_t spreadingSignal = MIN_SIGNAL + 50;
+uint16_t coatingSignal = MIN_SIGNAL + 500;
+uint16_t coatingTimeSec = 5;
+
+bool rampRateTaken = false;
+bool spreadingSignalTaken = false;
+bool coatingSignalTaken = false;
+bool coatingTimeSecTaken = false;
 
 void setup()
 {
@@ -48,7 +59,7 @@ void setup()
     print_serial_info();
     print_center_text_display(&display, "Spin Coater", 0);
     print_center_text_display(&display, "@fecty/github", 1);
-    delay(100);
+    delay(1000);
     display.clear();
 };
 
@@ -144,6 +155,7 @@ void loop()
         print_center_text_display(&display, "Unknown State, 0");
     }
 
+    // ----------------------------------------- //
     char buf[100];
     if (currentState != lastState)
     {
