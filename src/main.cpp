@@ -27,13 +27,13 @@ int16_t currentRotaryPos = 0;
 int16_t lastRotaryPos = -999;
 
 bool currentRotarySwitchState = false;
-bool lastRotarySwitchState = false;
+bool lastRotarySwitchState = true;
 uint32_t lastRotarySwitchTime = 0;
 
 uint8_t currentIndex = 0;
 uint8_t lastIndex = 0;
 
-uint8_t rampRate = 10;
+uint8_t rampRate = 5;
 uint16_t spreadingSignal = MIN_SIGNAL + 50;
 uint16_t coatingSignal = MIN_SIGNAL + 200;
 uint16_t coatingTimeSec = 5;
@@ -48,6 +48,20 @@ bool beginCoating = false;
 
 bool spreadingComplete = false;
 bool coatingComplete = false;
+
+ProcessStage stage = WAIT_BEGIN_SPREAD;
+ProcessStage lastPrintedStage = (ProcessStage)0xFF; // forces the first serial print
+
+uint16_t currentEscSignal = MIN_SIGNAL;
+uint32_t coatingStartMillis = 0;
+
+CalibrateStage calStage = CAL_INTRO;
+uint32_t calStageStartMillis = 0;
+
+// How long to hold MAX/MIN before the ESC has reliably sampled it.
+// Most ESCs beep to confirm within this window; adjust to match yours.
+const uint32_t CAL_MAX_HOLD_MS = 3000;
+const uint32_t CAL_MIN_HOLD_MS = 3000;
 
 void setup()
 {

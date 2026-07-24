@@ -37,3 +37,24 @@ enum State
     Manual,
     STATE_COUNT
 };
+
+enum ProcessStage : uint8_t
+{
+    WAIT_BEGIN_SPREAD,
+    RAMP_TO_SPREAD,
+    SPREADING,
+    RAMP_TO_COAT,
+    COATING,
+    RAMP_DOWN,
+    PROCESS_DONE
+};
+
+enum CalibrateStage : uint8_t
+{
+    CAL_INTRO,
+    CAL_SEND_MAX,
+    CAL_WAIT_MAX,
+    CAL_SEND_MIN,
+    CAL_WAIT_MIN,
+    CAL_DONE
+};
