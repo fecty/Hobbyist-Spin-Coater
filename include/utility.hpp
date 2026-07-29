@@ -40,7 +40,6 @@ void print_serial_info()
     Serial.println(buf);
 }
 
-
 void assign_pin_roles()
 {
     pinMode(ROTARY_CLK_PIN, INPUT);
@@ -52,9 +51,6 @@ void assign_pin_roles()
     pinMode(BUZ_PIN, OUTPUT);
     pinMode(EMERGENCY_SWITCH_PIN, INPUT);
 }
-
-
-
 
 bool print_center_text_display(LiquidCrystal_I2C *display, const char str[], int row = 0)
 {
