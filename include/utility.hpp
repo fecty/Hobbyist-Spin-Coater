@@ -2,7 +2,7 @@
 #include <Arduino.h>
 #include "globals.hpp"
 
-char *stateToString(State s)
+const char *stateToString(State s) noexcept
 {
     switch (s)
     {
