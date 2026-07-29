@@ -1,6 +1,6 @@
 #pragma once
 #include <Arduino.h>
-#include "globals.h"
+#include "globals.hpp"
 
 char *stateToString(State s)
 {

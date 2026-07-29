@@ -4,14 +4,16 @@
 #include <Servo.h>
 
 // User defined headers
-#include "globals.h"
-#include "utility.h"
-#include "tasks.h"
-#include "mainmenu.h"
-#include "start.h"
-#include "profile.h"
-#include "calibrate.h"
-#include "manual.h"
+#include "globals.hpp"
+#include "utility.hpp"
+
+// Tasks
+#include "tasks/tasks.hpp"
+#include "tasks/mainmenu.hpp"
+#include "tasks/start.hpp"
+#include "tasks/profile.hpp"
+#include "tasks/calibrate.hpp"
+#include "tasks/manual.hpp"
 
 Encoder rotary(ROTARY_CLK_PIN,
                ROTARY_DT_PIN);

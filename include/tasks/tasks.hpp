@@ -2,7 +2,7 @@
 
 #include <Arduino.h>
 #include <Encoder.h>
-#include "globals.h" // if currentRotaryPos is defined there
+#include "globals.hpp" // if currentRotaryPos is defined there
 
 extern Encoder rotary;           // declare external object
 extern int16_t currentRotaryPos; // declare external variable

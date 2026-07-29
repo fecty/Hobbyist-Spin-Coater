@@ -3,8 +3,8 @@
 #include <Arduino.h>
 #include <Encoder.h>
 #include <LiquidCrystal_I2C.h>
-#include "globals.h"
-#include "utility.h"
+#include "globals.hpp"
+#include "utility.hpp"
 
 extern LiquidCrystal_I2C display;
 extern int16_t currentRotaryPos;
