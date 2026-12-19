@@ -1,5 +1,10 @@
 #pragma once
 
+#include <Arduino.h>
+#include <Encoder.h>
+#include <LiquidCrystal_I2C.h>
+#include <Servo.h>
+
 // Rotary
 #define ROTARY_CLK_PIN 3
 #define ROTARY_DT_PIN 4
@@ -58,3 +63,40 @@ enum CalibrateStage : uint8_t
     CAL_WAIT_MIN,
     CAL_DONE
 };
+
+extern Encoder rotary;
+extern LiquidCrystal_I2C display;
+extern Servo esc;
+
+extern State currentState;
+extern State lastState;
+extern int16_t currentRotaryPos;
+extern int16_t lastRotaryPos;
+extern bool currentRotarySwitchState;
+extern bool lastRotarySwitchState;
+extern uint32_t lastRotarySwitchTime;
+extern uint8_t currentIndex;
+extern uint8_t lastIndex;
+
+extern uint8_t rampRate;
+extern uint16_t spreadingSignal;
+extern uint16_t coatingSignal;
+extern uint16_t coatingTimeSec;
+extern bool rampRateTaken;
+extern bool spreadingSignalTaken;
+extern bool coatingSignalTaken;
+extern bool coatingTimeSecTaken;
+
+extern bool beginSpreading;
+extern bool beginCoating;
+extern bool spreadingComplete;
+extern bool coatingComplete;
+extern ProcessStage stage;
+extern ProcessStage lastPrintedStage;
+extern uint16_t currentEscSignal;
+extern uint32_t coatingStartMillis;
+
+extern CalibrateStage calStage;
+extern uint32_t calStageStartMillis;
+extern const uint32_t CAL_MAX_HOLD_MS;
+extern const uint32_t CAL_MIN_HOLD_MS;
